@@ -1,0 +1,57 @@
+# Example timing windows for import into Explore.
+#
+# Each line holds:   [Type] Start End/Duration [Repeat/Until Period]
+# Fields are separated by spaces. All times are UTC.
+# Anything after a '#' is a comment, and blank lines are ignored.
+
+# A header line, beginning with "Type" or "Start", is ignored:
+Type     Start                End/Duration          Repeat/Until       Period
+
+# ---------------------------------------------------------------------------
+# Type
+# ---------------------------------------------------------------------------
+include  2027-02-01 00:00     forever                                    # an include window
+exclude  2027-02-10 00:00     2027-02-12 00:00                           # an exclude window
+         2027-02-20 00:00     forever                                    # no Type: include
+EXCLUDE  2027-02-25 00:00     2027-02-26 00:00                           # Type is not case sensitive
+
+# ---------------------------------------------------------------------------
+# Start
+# ---------------------------------------------------------------------------
+include  2027-03-01 06:00     2h                    # YYYY-MM-DD HH:MM
+include  2027-03-02 06:00:30  2h                    # YYYY-MM-DD HH:MM:SS
+include  2027-03-03T06:00     2h                    # YYYY-MM-DDTHH:MM
+include  2027-03-04T06:00:30Z 2h                    # YYYY-MM-DDTHH:MM:SSZ (Z only with the T form)
+
+# ---------------------------------------------------------------------------
+# End/Duration
+# ---------------------------------------------------------------------------
+include  2027-04-01 00:00     forever               # no end
+include  2027-04-02 00:00     2027-04-02 12:00      # an end date and time
+include  2027-04-03T00:00     2027-04-03T12:00Z     # an end date and time, T form
+include  2027-04-04 00:00     0                     # a duration of 0 also means no end
+include  2027-04-05 00:00     12:00                 # duration as HH:MM
+include  2027-04-06 00:00     01:30:15              # duration as HH:MM:SS
+include  2027-04-07 00:00     36:00                 # hours may exceed 24
+include  2027-04-10 00:00     2d                    # duration with units: w, d, h, m, s
+include  2027-04-13 00:00     1d12h                 # units combined, largest first
+include  2027-04-15 00:00     1.5h                  # decimal values
+include  2027-04-16 00:00     90m                   # minutes
+include  2027-04-17 00:00     45m30s                # minutes and seconds
+include  2027-04-20 00:00     1w                    # weeks
+
+# ---------------------------------------------------------------------------
+# Repeat/Until and Period (only for a window given as a duration)
+# The Period is measured from the start of one window to the start of the
+# next, and must be longer than the duration.
+# ---------------------------------------------------------------------------
+include  2027-05-01 22:00     2h                    30                 1d             # 30 repetitions: 31 windows in all
+include  2027-05-01 23:00     1h                    0                                 # 0: no repetition (no Period)
+include  2027-05-02 04:00     3h                    infinite           1w             # repeats forever
+include  2027-05-02 05:00     3h                    -1                 1w             # -1 also means forever
+include  2027-05-03 01:00     30m                   2027-05-31         1d             # until a date: repetitions starting on or before that day
+include  2027-05-03 02:00     30m                   2027-05-31 12:00   1d             # until a date and time
+include  2027-05-03 03:00     30m                   2027-05-31T12:00Z  1d             # until a date and time, T form
+include  2027-05-04 00:00     1h                    10                 1d12h          # Period with units
+include  2027-05-05 00:00     1h                    10                 36:00          # Period as HH:MM
+include  2027-05-06 00:00     1h                    100                23:56:04.091   # Period with milliseconds (one sidereal day)

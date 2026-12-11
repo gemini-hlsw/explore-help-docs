@@ -1,0 +1,12 @@
+# Example timing windows for import into Explore, as CSV.
+# The same fields as the text format, separated by commas. A file is read as
+# CSV when its first line that is not a comment contains a comma.
+Type,Start,End/Duration,Repeat/Until,Period
+include,2027-02-01 00:00,forever
+exclude,2027-02-10T00:00Z,2027-02-12T00:00Z
+,2027-02-20 00:00,forever                     # empty Type: include
+2027-02-25 00:00,1d                           # Type omitted altogether: include
+include,"2027-03-01 06:00",2h                 # fields may be quoted
+include,2027-05-01 22:00,2h,30,1d             # a repeating window
+include,2027-05-03 01:00,30m,2027-05-31,1d    # repeating until a date
+include,2027-05-04 00:00,1h,,                 # empty trailing fields are ignored
