@@ -56,9 +56,9 @@ The first line is the repeating window from the example above, the second exclud
 the third is an include window with no end.
 
 For a commented example of every option, see
-[windows.tw](https://raw.githubusercontent.com/gemini-hlsw/explore-help-docs/main/scheduling/windows.tw),
-or [windows.csv](https://raw.githubusercontent.com/gemini-hlsw/explore-help-docs/main/scheduling/windows.csv)
-for CSV. Either can be saved and read with **Read File**.
+[windows.tw](https://raw.githubusercontent.com/gemini-hlsw/explore-help-docs/main/scheduling/windows.tw) or
+[windows.csv](https://raw.githubusercontent.com/gemini-hlsw/explore-help-docs/main/scheduling/windows.csv). 
+Either can be saved and read with **Read File**.
 
 * **Type** — `include` or `exclude`. It may be omitted, in which case the window is an include window.
 * **Start** — a date and time, `YYYY-MM-DD HH:MM[:SS]` or `YYYY-MM-DDTHH:MM[:SS][Z]`.
